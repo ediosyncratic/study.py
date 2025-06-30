@@ -52,30 +52,39 @@ The length of the path travelled by light in vacuum during a time interval of
 kilogramme = kilogram = kg = Quantity.base_unit(
     'kg', 'kilogramme', """The SI base unit of mass.
 
-This is now (since 2019) defined in terms of a specified value for
-Planck's constant (see chemy.physics), given the metre and second.
+This is now (since 2019) defined, given the metre and second, to make Planck's
+constant (see Quantum.h in chemy.physics) have the exact value 6.62607015e-34
+kg.m.m/s.  That numeric value is 6310543 * 7 * 3 / 2**42 / 5**41 in terms of
+primes.
 
-It had previously been defined to be the mass of the *International
-Prototype* kilogramme (a platinum-iridium cylinder) kept in the Bureau
-International des Poids et Mesures (BIPM), S&egrave;vres, Paris.  It
-was thus the last unit to be specified in terms of a particular
-physical object.
+It had previously been defined to be the mass of the *International Prototype*
+kilogramme (a platinum-iridium cylinder) kept in the Bureau International des
+Poids et Mesures (BIPM), S&egrave;vres, Paris.  It was thus the last unit to be
+specified in terms of a particular physical object.
 """)
 
 A = Ampere = Quantity.base_unit(
     'A', 'Ampere', """The SI base unit of electric current.
 
-That constant current which, if maintained in two parallel rectilinear
-conductors, of immense length and negligible circular cross-section, placed 1
-metre apart in a vacuum, would produce a force between these conductors equal
-to 2e-7 newton per meter of length.
+Redefined in 2019 to be a current of one elementary charge (see
+Quantum.Millikan in chemy.physics) per 1.602176634e-19 seconds.  That numeric
+value is 12043 * 389 * 19 * 3**2 / 2**27 / 5**28 in terms of primes.
+
+Until 2019, this was defined to be: that constant current which, if maintained
+in two parallel rectilinear conductors, of immense length and negligible
+circular cross-section, placed 1 metre apart in a vacuum, would produce a force
+between these conductors equal to 2e-7 Newton per meter of length.
 """)
 
 K = Kelvin = Quantity.base_unit(
     'K', 'Kelvin', """The SI base unit of temperature.
 
-The fraction 1/273.16 (exactly) of the thermodynamic temperature at the triple
-point of water.  The fraction is equivalently 5 * 5 / 6829, in terms of primes.
+Since 2019 this is defined to make the Boltzmann constant (see Thermal.k in
+chemy.physics) exactly 1.380649e-23 J/K.
+
+Before 2019, this was defined to be: the fraction 1/273.16 of the thermodynamic
+temperature at the triple point of water.  This fraction is equivalently 5 * 5
+/ 6829, in terms of primes.
 """)
 
 mol = Quantity.base_unit(
@@ -131,7 +140,15 @@ are = (10 * metre) ** 2         # c.f. hectare in units.py
 lm = lumen = candela * steradian # Luminous flux
 lx = lux = lumen / m**2         # Luminance, Illumination
 Hz = Hertz = 1 / second         # Frequency
-C = Coulomb = Ampere * second   # Charge
+C = Coulomb = Quantity(Ampere, second, """The Coulomb
+
+This is the SI unit of electrostatic charge.  Since 2019, it is defined by
+specifying that the elementary charge (a.k.a. Millikan's quantum) is
+1.602176634e-19 Coulomb.  The Ampere is then defined to be one Coulomb per
+second.  But the Coulomb used to be defined as the charge transferred in one
+second by one Ampere of current, so the Ampere is still technically the base
+unit.
+""")
 
 N = Newton = kilogramme * metre / second ** 2 # Force
 J = Joule = Newton * metre      # Energy
@@ -152,24 +169,29 @@ mol.also(
     Avogadro = Quantity(602214076, peta / mol,
                         """Avogadro's number
 
-This is the number of units of some kind of thing that make up a mole
-of that kind of thing.  Since 2019 its value is defined exactly, to a
-specific nine-digit number times 1e15; it now constitutes the
-definition of the mole.
+This is the number of units of some kind of thing that make up a mole of that
+kind of thing.  Since 2019 its value is defined exactly, to a specific
+nine-digit number times 1e15; it now constitutes the definition of the mole.
+Its prime factorisation is 267413 * 563 * 5**15 * 2**17.
 
 It can be approximated in various ways:
  * 2**79 * .9962796165474711 or 256**10 * .49813980827373555
  * 24! * .9706110521321333 or 23! * 23 * 1.0128115326596172
 
-Thus a set of size 24 has more than a mole of permutations and you
-need at least ten bytes to faithfully represent it in binary.
+Thus a set of size 24 has more than a mole of permutations and you need at
+least ten bytes to faithfully represent Avogadro's number in binary.
 """),
-    charge = Quantity.within(96.48456, .00027,
-                             kilo * Coulomb / mol,
-                             doc="""Faraday's Constant
+    Faraday = Quantity(96485332123310018400, femto * Coulomb / mol,
+                       doc="""Faraday's Constant
 
 This is the charge per mole of protons; it is the charge transferred, when
-electrolysis liberates some univalent electrolyte, per mole liberated.\n"""),
+electrolysis liberates some univalent electrolyte, per mole liberated.  Since
+2019, its value is exactly determined by the definitions of the mole (by
+specifying Avogadro's constant) and the Coulomb (by specifying Millikan's
+quantum).  It can be expressed as 267413 * 12043 * 563 * 389 * 19 * 3**2 /
+2**10 / 5**13, in terms of primes.  Sadly mere 64-bit floating point (53-bit
+mantissa) cannot exactly represent this value.
+"""),
     volume = Quantity.within(22.4136, .003, milli * stere / mol,
                              # .54781 firkin / mol
                              """Molar volume of an ideal gas at STP.
@@ -188,7 +210,7 @@ atoms, as appropriate) in one cubic centimetre of ideal gas under standard
 conditions; however, since that makes it really a number per unit volume, I've
 gently abridged the standard definition to give the number density of
 molecules (or atoms); multiply this by cm**3 to get the orthodox number.\n"""),
-    Faraday = mol.charge)
+    charge = mol.Faraday)
 # See also ../chemy/physics.py, which adds the gas constant, R.
 
 def bykind(value, bok, alias={},

@@ -24,27 +24,15 @@ characterised as properties of those particles.  I focus, here, on the
 properties that are independent of the entities they implicate, although there
 are legitimate grounds for debate about which belong here or elsewhere.
 """,
-    Planck = Quantity(662.607015, 1e-36 * Joule * second / turn,
-                      """Angular Planck's constant
+    h = Quantity(662.607015e-36, Joule * second, # definition
+                 """Planck's constant
 
-The kilogramme is (since 2019) defined to make the value of this exact.
+The kilogramme is (since 2019) defined to make the value of this exactly
+6.62607015e-34 J.s.
 
-Planck's constant is definitively given by the equation E = h.f relating the
-frequency, f, of electromagnetic radiation to the amount of energy in parcels
-(quanta) of which the electromagnetic field's spectral line at that frequency
-interacts with matter.  Properly, f should be recognised as having, as its
-units, angle/time, or at least cycles/time.  In particular, the frequency
-Planck was refering to was turn/period, one cycle divided by the time taken
-for the field to return to its prior state.  Thus, strictly, the constant of
-proportionality should be a quantity with units Joule*second/turn.
-
-This then represents Dirac's constant `h-bar' as h*radian.  For the sake of
-widely accepted usage which takes h without the turn divisor, I'll reserve the
-name h for h*turn and use the name Planck for the `correct' quantity, with the
-turn unit in it.
-"""),
-    Millikan = Quantity.within(160.210, .007, zepto * Coulomb,
-                               """Millikan's Quantum
+See Quantum.Planck's __doc__ for further details."""),
+    Millikan = Quantity(160.2176634, zepto * Coulomb, # definition
+                        """Millikan's Quantum
 
 This is the magnitude of the electron's (negative) charge, equal to the charge
 on the proton and positron.  The beautiful quarks (down, strange and bottom)
@@ -56,12 +44,29 @@ only, thus far, been seen in combinations with whole multiples of the electron
 charge; it is suspected that they can't be isolated, at least in
 four-dimensional space-time as we know it).  It is also exactly three times
 the largest difference in charge between particles known to exist.
+
+It is also known as 'the elementary charge' and, since 2019, is used to define
+the Coulomb, so its value is now exactly 1.602176634e-19 C by definition.
 """))
 
-Quantum.also(h = Quantity(turn, Quantum.Planck, """Planck's constant
+Quantum.also(Planck = Quantity(1, Quantum.h / turn,
+                               """Angular Planck's constant
 
-See Quantum.Planck's __doc__ for details."""),
-             hbar = Quantity(radian, Quantum.Planck, """Dirac's constant
+Planck's constant is definitively given by the equation E = h.f relating the
+frequency, f, of electromagnetic radiation to the amount of energy in parcels
+(quanta) of which the electromagnetic field's spectral line at that frequency
+interacts with matter.  Properly, f should be recognised as having, as its
+units, angle/time, or at least cycles/time.  In particular, the frequency
+Planck was refering to was turn/period, one cycle divided by the time taken for
+the field to return to its prior state.  Thus, strictly, the constant of
+proportionality should be a quantity with units Joule*second/turn.
+
+This then represents Dirac's constant `h-bar' as h*radian.  For the sake of
+widely accepted usage which takes h without the turn divisor, I'll reserve the
+name h for h*turn and use the name Planck for the `correct' quantity, with the
+turn unit in it.
+"""),
+             hbar = Quantity(0.5 / pi, Quantum.h, """Dirac's constant
 
 See Quantum.Planck's __doc__ for details."""))
 Quantum.also(Dirac = Quantum.hbar)
@@ -510,17 +515,18 @@ time-like, as one would expect; inside, they swap.
 """))
 
 Thermal = Object(
-        k = Quantity.within(13.8054, .0018, yocto * Joule / Kelvin,
-                            """Boltzmann constant.
+    k = Quantity(13.80649, yocto * Joule / Kelvin,
+                 """Boltzmann constant.
 
 This is the constant of proportionality in the ideal gas law in its molecular
 form: if a gas of N particles fills a volume V at pressure P and temperature
 T, then P.V/N/T is equal to this constant, k.  It is effectively a conversion
 factor between temperature and typical energy per particle: human body
 temperature corresponds to a bit over eV/40, the boiling point of water to
-almost eV/30.
+almost eV/30.  Since 2019, the Kelvin is defined to make the value of k exactly
+1.38054e-23 Joule/Kelvin.
 """),
-        Stefan = Quantity.within(56.7032, .0125,
+    Stefan = Quantity.within(56.7032, .0125,
                                  nano * Watt / (metre * Kelvin**2)**2,
                                  """Stefan-Boltzmann constant
 

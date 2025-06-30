@@ -773,15 +773,21 @@ class Nucleon (Baryon):
     mass = Quantity(1 / mol / mol.Avogadro, gram,
                     doc="""Atomic Mass Unit, AMU.
 
-This is the nominal mass of a nucleon.
-In reality, both proton and neutron are a fraction of a percent heavier.
+This is the nominal mass of a nucleon, based on dividing nuclear
+masses by their nucleon-counts.  Such averages vary between nuclei,
+due to the energy released or absorbed by fusing smaller constituents
+to make them: as isolated particles, both proton and neutron are a
+fraction of a percent heavier than the AMU, while the average for
+^{56}Fe is lower.
 
-The Mole is so defined that a Mole of carbon-12 weighs exactly 12 grams.  The
-carbon-12 nucleus comprises six protons and six neutrons.  Thus dividing one
-gram by the number of items in a Mole thereof (Avogadro's constant) yields one
-twelfth of the mass of a carbon-12 atom, nominally (half the mass of an electron
-plus) the average of the masses of neutron and proton, albeit the binding energy
-of the nucleus reduces this value (by more than the electron mass).
+The Mole used to be so defined as to make the mass of a Mole of
+carbon-12 exactly 12 grams, and its redefinition leaves the AMU still
+close to carbon-12's average mass per nucleon (which is less than the
+AMU by more than the electron mass).  The carbon-12 nucleus comprises
+six protons and six neutrons.  Thus dividing one gram by the number of
+items in a Mole thereof (Avogadro's constant) yields one twelfth of
+the mass of a carbon-12 atom, nominally (give or take half the mass of
+an electron) the average of the masses of neutron and proton.
 """)
 
     amuk = Quantity(mass / Thermal.k,
