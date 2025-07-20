@@ -78,12 +78,15 @@ class Triangle (Polygon):
 
     @lazyprop
     def sines(self):
-        """The triple of cosines of angles.
+        """The triple of sines of angles.
 
         These are scalar Quantity objects.  Each entry in the triple
         is the sine of the angle opposite the matching entry in edges;
         the ratio between matching entries in this triple and in edges
         should be constant.\n"""
+        # Could we get these from the Sine rule ?
+        # Each Sine is the ratio of its opposite edge to the diameter
+        # of the circumcircle.
         return tuple(x.Sin for x in self.angles)
 
     from  study.maths.natural import unsquare

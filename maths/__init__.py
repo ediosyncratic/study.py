@@ -36,7 +36,6 @@ Miscellaneous:
   integrate -- perform adequate approximations to integrating a function
   interpolator -- approximating a distribution piecewise
   music -- exploring the theory of chords, scales and keys
-  voronoi -- finding which of a set of points is closest within a space
 
 See study.LICENSE for copyright and license information.
 """

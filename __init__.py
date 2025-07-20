@@ -2,6 +2,7 @@
 
 Sub-packages:
  cache -- remembering things to save working them out again
+ chart -- geometry
  chemy -- fundamental physics through to chemistry
  crypt -- tools for encoding and decoding
  maths -- assorted mathematical tools
