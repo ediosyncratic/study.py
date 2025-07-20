@@ -10,7 +10,7 @@ Exports:
   perfect() -- iterator over all N for which N == factorsum(N)
   Collatz(n) -- iterate the Collatz conjecture's sequence starting at n
   desquare(n) -- integer square root with remainder
-  unsquare(n) integer square root of perfect square; else ValueError
+  unsquare(n) -- integer square root of perfect square; else ValueError
   sqrt(n) -- integer square root, discarding remainder
   isprime(n) -- test whether a natural is prime
   eachprime() -- iterate over the primes
