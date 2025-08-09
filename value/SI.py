@@ -39,7 +39,16 @@ two hyperfine levels of the ground state of the caesium-133 atom.  The big
 number's prime factorisation is 2 * 3 * 3 * 5 * 7 * 7 * 47 * 44351.  The unit's
 name comes from it being the 'second minute subdivision' of the hour; see
 study.value.units.minute for further details.
-""")
+
+Measuring that accurately requires a vapour of Cs-133 atoms kept cool enough
+that their speed of movement, and resulting Doppler shift doesn't blur the
+spectral line too much.  Getting down to 1e-16 relative precision is thus
+tricky, and folk now have better techniques for measuring time, with relative
+precisions down to 1e-18, using visible light spectral lines instead of
+microwave, so the BIPM shall be working (starting 2025) on a revision of the
+standard (planned for 2030).  See
+https://www.bipm.org/en/faq-redefinition-second
+for details.""")
 
 m = metre = Quantity.base_unit(
     'm', 'metre', """The SI base unit of length.
@@ -100,15 +109,15 @@ cd = candela = Quantity.base_unit(
     'cd', 'Candela', """The SI base unit of luminous intensity.
 
 The luminous intensity, in a given direction, of a source that emits
-monochromatic radiation of frequency 540e12 Hz and that has a radiant
-intensity in that direction of 1/683 W/sr.
+monochromatic radiation of frequency 540e12 Hz and that has a radiant intensity
+in that direction of 1/683 W/sr.
 
-[540 tera Hz light has a wavelength of 555 nm; the human eye's peak response
-is to light with a wavelength of about 550 nm.  An older variant of the
-definition specified the candela as the luminous intensity, in the
-perpendicular direction, of a surface of 1/60 square centimetere of a black
-body at the freezing (or, equivalently, melting) temperature of platinum under
-a pressure of 101325 Pascal (i.e. 1 atmosphere).]
+[540 tera Hz light has a wavelength of 555 nm; the human eye's peak response is
+to light with a wavelength of about 550 nm.  An older variant of the definition
+specified the candela as the luminous intensity, in the perpendicular
+direction, of a surface of 1/60 square centimetere of a black body at the
+freezing (or, equivalently, melting) temperature of platinum under a pressure
+of 101325 Pascal (i.e. 1 atmosphere).]
 """)
 
 rad = radian = Quantity.base_unit(
@@ -116,8 +125,8 @@ rad = radian = Quantity.base_unit(
 
 The angle subtended at the centre of a circle by an arc of the circumference
 equal in length to the radius of the circle.  Equal to turn/2/pi.  SI deems the
-radian to be a synonym for the dimensionless number 1; for my thoughts on that,
-see http://www.chaos.org.uk/~eddy/math/angle.html#Scalar
+radian to be a synonym for the dimensionless number 1; for my dissent from
+that, see http://www.chaos.org.uk/~eddy/math/angle.html#Scalar
 """)
 
 sr = steradian = Quantity.base_unit(
@@ -125,13 +134,14 @@ sr = steradian = Quantity.base_unit(
 
 The unit of solid angle is the solid angle subtended at the center of a sphere
 of radius r by a portion of the surface of the sphere having area r*r.  By
-considering the case of small square solid angles, it may readilly be seen
-that solid angle is simply the square of angle; indeed, the steradian is
-simply the square of the radian, sr = rad**2; see, e.g.,
+considering the case of small square solid angles, it may readilly be seen that
+solid angle is simply the square of angle; indeed, the steradian is simply the
+square of the radian, sr = rad**2; see, e.g.,
 http://www.chaos.org.uk/~eddy/math/angle.html#Solid
 
 Consistent with this and its treatment of the radian (see radian.__doc__), SI
 deems the steradian to be a synonym for the dimensionless number 1.
+I, however, do not: see radian.__doc__ for details.
 """)
 
 # Composite SI units
@@ -198,18 +208,20 @@ mantissa) cannot exactly represent this value.
 
 At standard temperature T and pressure P (see mol.STP, set in units.py), one
 mole of any ideal gas will have a volume of R*T/P = 22.4136 litres.  Compare
-particle.Nucleon.amuk and mol.Loschmidt.\n"""))
+particle.Nucleon.amuk and mol.Loschmidt.
+"""))
 
 # (mol.volume / mol.Avogadro)**(1./3) = 3.33879 * nano * metre
 mol.also(
     Loschmidt = Quantity(1, mol.Avogadro / mol.volume,
                          """Loschmidt's number (gently rescaled).
 
-Loschmidt's name is normally associated with the number of molecules (or
-atoms, as appropriate) in one cubic centimetre of ideal gas under standard
-conditions; however, since that makes it really a number per unit volume, I've
-gently abridged the standard definition to give the number density of
-molecules (or atoms); multiply this by cm**3 to get the orthodox number.\n"""),
+Loschmidt's name is normally associated with the number of molecules (or atoms,
+as appropriate) in one cubic centimetre of ideal gas under standard conditions;
+however, since that makes it really a number per unit volume, I've gently
+abridged the standard definition to give the number density of molecules (or
+atoms); multiply this by cm**3 to get the orthodox number.
+"""),
     charge = mol.Faraday)
 # See also ../chemy/physics.py, which adds the gas constant, R.
 
