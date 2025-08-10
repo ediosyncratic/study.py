@@ -49,10 +49,10 @@ class Particle (Object):
         The following keyword arguments, if supplied, should match the
         interpretation of them used in this class:
 
-          decay -- probability per unit time of decaying
-          lifetime -- expected time to decay, inverse of decay
-          halflife -- half-life of particle
-          decays -- a decay.Decays (q.v.) object.
+          decayrate -- probability per unit time of decaying
+          lifetime -- average time to decay, inverse of decayrate
+          halflife -- half-life of particle, ln(2).lifetime
+          decays -- a decay.Decay (q.v.) object.
 
         You can use an Object(particle, kinetic=energy) to specify a particle of
         the given type with some specified kinetic energy.\n"""
@@ -85,7 +85,8 @@ class Particle (Object):
 
         try: bits = self.__bits
         except AttributeError: return { self: 1 }
-        bits, ans = bits.copy(), {}
+        else: bits = bits.copy()
+        ans = {}
 
         def carve(obj,
                   m=[x for x in primitives if issubclass(x, Particle)],
@@ -117,16 +118,14 @@ class Particle (Object):
         return ans
 
     def __bindener(self, bok):
-        sum = -self.energy
-        for k, v in bok.items():
-            sum = sum + k.energy * abs(v)
-        return sum
+        return sum((k.energy * abs(v) for k, v in bok.items()), -self.energy)
 
     def bindingenergy(self, *primitives):
         return self.__bindener(self.constituents(*primitives))
 
     def bindingfraction(self, *primitives):
-        return self.bindingenergy(*primitives) / self.energy
+        bind = self.bindingenergy(*primitives)
+        return bind / (bind +self.energy)
 
     def bindingenergyper(self, *primitives):
         bok = self.constituents(*primitives)
@@ -201,8 +200,8 @@ class Particle (Object):
         """An estimator of magnetic moment.
 
         The magnetic moment of a charge moving in a circular orbit is
-        just the charge times the ratio of angular momentum to mass;
-        this extrapolates the same for a particle's intrinsic angular
+        just its angular momentum times its charge to mass ratio; this
+        extrapolates the same for a particle's intrinsic angular
         momentum, when it isn't orbiting anything.  That this is any
         good at all for anything is probably telling us something, but
         we have yet to figure out what.
@@ -211,18 +210,18 @@ class Particle (Object):
         for the electron, not so good for the proton (the ratio is
         amusingly close to exp(1), oddly enough), useless for the
         neutron."""
-        return self.charge * self.spin / self.mass
+        return self.spin * self.charge / self.mass
 
     log2 = Quantity(2).log
-    def _lazy_get_decay_(self, ignored, zero=0/second, ln2=log2):
+    def _lazy_get_decayrate_(self, ignored, zero=0/second, ln2=log2):
         """Fractional decay rate.
 
-        This is defined by: the probability density for decay of the particle at
-        time t is r*exp(-t*r) with r as the .decay attribute.  Unless otherwise
-        specified, this is presumed to be zero; however, it may be specified
-        when you initialise - either directly, e.g. Fermion(decay=32/second), or
-        indirectly via attribute halflife or (better) decays; see constructor
-        documentation.
+        This is defined by: the probability density for decay of the particle
+        at time t is r*exp(-t*r) with r as the .decayrate attribute.  Unless
+        otherwise specified, this is presumed to be zero; however, it may be
+        specified when you initialise - either directly,
+        e.g. Fermion(decay=32/second), or indirectly via attribute halflife or
+        (better) decays; see constructor documentation.
 
         The defining formula implies that the probability of decay before some
         specified time T is 1-exp(-T*r), making the half-life log(2)/r, and the
@@ -244,13 +243,13 @@ class Particle (Object):
 
     def _lazy_get_halflife_(self, ignored, ln2=log2):
         """Time taken for the probability of having decayed to reach half"""
-        return ln2 / self.decay
+        return ln2 / self.decayrate
 
     del log2
 
     def _lazy_get_lifetime_(self, ignored):
         """Expected time to decay, for a particle of the given type"""
-        return 1 / self.decay
+        return 1 / self.decayrate
 
     def _lazy_get_anti_(self, ignored):
         """Returns self's anti-particle."""
@@ -610,6 +609,8 @@ class Neutrino (Fermion):
     # http://physicsworld.com/cws/article/news/32861;jsessionid=7F62EB73BA3BDB0E6DEBCFB01B56F9F3
     # magnetic dipole should allegedly be proportional to mass
 
+    # The KATRIN Collaboration's data point to a mass bound of 0.8 eV/c**2.
+
     _charge = 0
     def _lazy_get_symbol_(self, ignored):
         lep = self.family.lepton
@@ -625,7 +626,9 @@ class Lepton (Fermion):
     del __item
 
     def _lazy_get_decays_(self, ignored):
-        return Decay(self, (self.decay, None,
+        if self.name == 'electron':
+            return None
+        return Decay(self, (self.decayrate, None,
                             Lepton.item.electron,
                             Neutrino.item.electron,
                             self.family.neutrino.anti))
@@ -635,31 +638,50 @@ class Quark (Fermion):
     def _lazy_get_symbol_(self, ignored): return str(self)[0]
     def _lazy_get_isospin_(self, ignored): return (self._charge -.5) / 3 # times hbar ?
 
-    class CKM (Object):
-        """Cabibbo-Kobayashi-Maskawa matrix
+    def CKM():
+        # Wikipedia's data:
+        from study.maths.vector import Tensor
+        matrix = Tensor.fromSeq(
+            ((Quantity.within(0.97435, 0.00016, doc="|V_ud|"),
+              Quantity.within(0.225, 0.00067, doc="|V_us|"),
+              Quantity.within(0.00369, 0.00011, doc="|V_ub|")),
+             (Quantity.within(0.22486, 0.00067, doc="|V_cd|"),
+              Quantity.within(0.97349, 0.00016, doc="|V_cs|"),
+              Quantity.flat(0.04108, 0.04267, 0.04182, doc="|V_cb|")),
+             (Quantity.flat(0.00839, 0.00877, 0.00857, doc="|V_td|"),
+              Quantity.flat(0.04038, 0.04193, 0.04110, doc="|V_ts|"),
+              Quantity.flat(0.999082, 0.999149, 0.999118, doc="|V_tb|"))))
+        return Object(matrix = matrix,
+                      doc= """Cabibbo-Kobayashi-Maskawa matrix
 
-        The CKM matrix describes weak decays between uQuark and dQuark of the
-        various flavours.  Its complex conjugate describes the decays between
-        their anti-particles.  The matrix is necessarily unitary.  This implies
-        that the sum of squared-moduli of each row or column is 1.  It also
-        implies zero as various sums of three terms; each such sum can be
-        represented on an Argand diagram as a triangle, known as 'a unitarity
-        triangle', whose height (perpendicular to its longest side)
-        characterises the amount of charge-parity symmetry violation involved in
-        the decays described by the two columns (or two rows) involved.  The one
-        describing transitions involving the bottom and down quarks, cd.cb*
-        +td.tb* +ud.ub* = 0, is anticipated to have most height - the rest are
-        all expected to be relatively flat - consequently, this unitarity
-        triangle is generally referred to as *the* unitarity triangle; its usual
-        depiction re-scales its longest side, cd.cb*, to lie along the real axis
-        from 0 to 1, with ud.ub* as the edge coming out of the origin.  The
-        angle at the origin, opposite td.tb*, is then called &gamma;, the angle
-        at the top, opposite cd.cb*, is called &alpha; and the angle opposite
-        ud.ub* is called &beta;.
+The CKM matrix describes weak decays between uQuark and dQuark of the various
+flavours.  Its complex conjugate describes the decays between their
+anti-particles.  The matrix is necessarily unitary.  This implies that the sum
+of squared-moduli of each row or column is 1.  It also implies zero as various
+sums of three terms; each such sum can be represented on an Argand diagram as a
+triangle, known as 'a unitarity triangle', whose height (perpendicular to its
+longest side) characterises the amount of charge-parity symmetry violation
+involved in the decays described by the two columns (or two rows) involved.
+The one describing transitions involving the bottom and down quarks, cd.cb*
++td.tb* +ud.ub* = 0, is anticipated to have most height - the rest are all
+expected to be relatively flat - consequently, this unitarity triangle is
+generally referred to as *the* unitarity triangle; its usual depiction
+re-scales its longest side, cd.cb*, to lie along the real axis from 0 to 1,
+with ud.ub* as the edge coming out of the origin.  The angle at the origin,
+opposite td.tb*, is then called &gamma;, the angle at the top, opposite cd.cb*,
+is called &alpha; and the angle opposite ud.ub* is called &beta;.
 
-        See: http://physicsweb.org/articles/world/20/4/4/1\n"""
+The matrix properly has complex entries and it's unitary (its columns form an
+orthonormal basis of {mappings ({complex}:|3)}, or equally its rows do likewise
+for the dual thereof) and its meaning is insensitive to a phase for each row
+and column, plus one more overall (e.g. to make the determinant 1).  This
+leaves just four real degrees of freedom, three magnitudes (corresponding to
+probabilities of transitions) and one phase (that encodes CP-violation),
 
-    CKM = CKM() # TODO: data !
+See: http://physicsweb.org/articles/world/20/4/4/1 (but broken URL) or
+https://en.wikipedia.org/wiki/Cabibbo%E2%80%93Kobayashi%E2%80%93Maskawa_matrix.\n""")
+
+    CKM = CKM()
 
 class uQuark (Quark): _charge = 2
 class dQuark (Quark): _charge = -1
@@ -739,11 +761,14 @@ table = ( KLfamily(4.6e-5, 'electron', 'e', .5110034, .0000014,
                    'beauty', 4.7, .05, 'truth', 40, 10) )
 # NB: the error bars on quark masses other than truth's are my interpolation
 # from K&L's truncation of the numbers.
+# The masses of the leptons have a curious property: their sum, divided by the
+# square of the sum of their square roots, is remarkably close to 2/3, Koide's
+# formula.
 del KLfamily
 
 # Make electron a primary export:
 electron = Lepton.item.electron
-electron.also(magneticmoment = 928.476362e-26 * Joule / Tesla)
+electron.also(magneticmoment = Quantity.within(9.2847646917, 2.9e-9, 1e-24 * Joule / Tesla))
 # the muon's magnetic moment is approximately equal; 2e-6 fractional difference ...
 
 class Hadron (Particle):
