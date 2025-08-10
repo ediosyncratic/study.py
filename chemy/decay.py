@@ -91,7 +91,7 @@ class Decay (Lazy):
         Each subsequent argument (if any) is a sequence whose:
 
             * first member is a decay rate (the probability per unit time of the
-              thing which decays doing this decay),
+              thing which decays doing *this* decay),
 
             * second member is the energy released (as kinetic energy - any
               photon energy should be included among the particles produced), or
