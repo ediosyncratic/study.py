@@ -23,7 +23,7 @@ See study.LICENSE for copyright and license information.
 
 LICENSE = """\
 Eddy's python package to support the study of science and mathematics.
-Copyright (C) 1998--2015, Edward Welbourne (eddy [at] chaos [dot] org [dot] uk)
+Copyright (C) 1998--2026, Edward Welbourne (eddy [at] chaos [dot] org [dot] uk)
 
 This package is free software: you can redistribute it and/or modify it under
 the terms of version 3 of the GNU General Public License as published by the
@@ -86,6 +86,8 @@ TODO = """There are many things that could be improved.
    - s/except $T, $v/except $T as $v/
    - See http://www.python.org/dev/peps/pep-0290/
 
+ * Split up value/ into fuzzy/ and units/
+
  * Break up archaea into a sub-package - it's huge.  Replace the ad hoc
    classification with a registration mechanism for the diverse namespaces (by
    nationality, by name of unit) causing mere creation of the unit object to
@@ -114,7 +116,7 @@ TODO = """There are many things that could be improved.
 
  * New quantity-type; see value.quantity's doc-string.
 
- * Break out randomness from maths as chaos ?
+ * Break out randomness from stats as chaos ?
 
  * Convert to python 3 - worth doing on a separate branch !
    - there is a "2to3" utility to help with this
