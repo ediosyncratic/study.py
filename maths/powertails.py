@@ -204,7 +204,7 @@ class PowerTails (object):
           low -- the variate value at the lower end
           initial -- the density at the lower end
           top -- the variate value at the upper end
-          final -- the density at the final end
+          final -- the density at the upper end
 
         If the interval is narrow enough to contribute negligible fractional
         error to the integral, this generator simply yields (top, final).
