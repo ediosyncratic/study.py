@@ -358,7 +358,7 @@ equinoxes) and the Gregorian year (an approximation).
 
 This is the interval between successive perihelions of Earth's orbit.  Since
 the major axis of the orbit isn't exactly fixed, this isn't quite the same as
-the sidereal year ...
+the sidereal year.  (Furthermore, the eccentricity isn't constant, either.)
 """))
 day.also(solar = day,
          sidereal = Quantity(1/(1 +day / year.sidereal), day,
@@ -379,12 +379,13 @@ millennium = kilo * year
 month = year / 12 # on average, at least; c.f. planets.Month, the lunar month
 # factors of 6**3 seconds abound ...
 
-day.also(rate = Quantity(1.7e-5, second / year,
-                         """Rate of variation of mean solar day
+day.also(rate = Quantity.fromDecimal(
+    17, units = micro * second / year,
+    __doc__ = """Rate of variation of mean solar day
 
-Earth's spin is being slowed by tidal effects and (currently) speeded
-by geological effects; the difference currently averages out at around
-1.7 ms / century.  See day's doc for details.
+Earth's spin is being slowed by tidal effects and (currently) speeded by
+geological effects; the difference currently averages out at around 1.7 ms /
+century.  See day's doc and the tail of year's for details.
 """))
 
 # Angles:
