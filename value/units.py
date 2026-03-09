@@ -217,14 +217,14 @@ life-time (at least for those who live to be old); the calendar would drift by
 a season within 74 years.
 
 Using 365 days (the 'vague year') as approximation (almost a quarter day off)
-would reduce the drift to a week or three in each lifetime; even a
-pre-literate culture might well notice that (e.g. a feast associated with a
-particular calendar date might be associated, in old folk tales, with a
-different season than one is used to), but one could readily enough adapt to
-it.  See year.Julian, .Gregorian and .Herschel for better approximations; each
-of which comes with a .leap(yrno) method that returns true if the year with
-sequence number yrno is a leap year (of 366 days) in the given calendar;
-otherwise, it's a normal year (of 365 days).
+would reduce the drift to a week or three in each lifetime; even a pre-literate
+culture might well notice that (e.g. a feast associated with a particular
+calendar date might be associated, in old folk tales, with a different season
+than one is used to), but one could readily enough adapt to it.  See
+year.Julian, .Gregorian, .Herschel, .Milankovic and .Jalali for (progressively)
+better approximations; each of which comes with a .leap(yrno) method that
+returns true if the year with sequence number yrno is a leap year (of 366 days)
+in the given calendar; otherwise, it's a normal year (of 365 days).
 
 Meanwhile, it should be noted that the Earth's spin is slowing, causing the
 length of the day to increase by 1.70 +/- .05 milliseconds per century; the
@@ -244,7 +244,6 @@ towards c. 2.3 ms/century.
 See also:
 http://www.irregularwebcomic.net/3278.html
 """,
-
                      Julian = Quantity(3 * 487, day / 4,
                                        """The Julian year.
 
@@ -266,22 +265,24 @@ general discussion of available approximations to it.
 The Gregorian calendar uses a cycle of 400 years, mostly of 365 days but with
 97 'leap years' of 366 days (namely, those years whose sequence number is a
 multiple of four, excluding the ones whose number is a multiple of 100 but not
-of 400).  The average for this is 365 +97/400, which works out at
+of 400).  The average for this is 365 +97/400 days, which works out at
+
         365 * day + 5 * hour + 49 * minute + 12 * second
 
-This is a mere 26 seconds longer than the tropical year, so the seasons drift
-so slowly we don't notice; in ten millennia (longer than documented history)
-they'll only drift by about three days, which is still small enough to be lost
-in the fuzziness of the seasons' boundaries.
+This is a mere 26 seconds longer than the tropical year (compared to the Julian
+year's 674 second excess), so the seasons drift so slowly we don't notice; in
+ten millennia (longer than documented history) they'll only drift by about
+three days, which is still small enough to be lost in the fuzziness of the
+seasons' boundaries.
 
-Example code, for the Gregorian calendar, to calculate, whether a year is leap
+Example code, for the Gregorian calendar, to calculate whether a year is leap
 and to map a date to a day of the week are given in appendices B and C to:
 http://www.ietf.org/rfc/rfc3339.txt
 """,
                                           leap=lambda yrno: (
             yrno % 4 == 0 and (yrno % 100 != 0 or yrno % 400 == 0))),
 
-                     Herschel = Quantity(365.24225, day,
+                     Herschel = Quantity(8963 * 163, day / 4000,
                                          """The Herschel year.
 
 Sir John Herschel advocated, as a refinement to the Gregorian calendar's
@@ -290,12 +291,47 @@ a multiple of 4000 be normal, rather than leap; this would not affect any date
 for which the Gregorian calendar has been in use (so it's backwards
 compatible) and would improve the precision of the calendar's estimate of the
 year length to 365 * day + 5 * hour + 48 * minute + 50.4 * second, which is
-less than five seconds above the tropical year.  We don't have to make up our
-minds about that for a millennium or two, though ;-)
+less than five seconds above the tropical year.
 """,
                                          leap=lambda yrno: (
             yrno % 4 == 0 and (yrno % 100 != 0 or (
                     yrno % 400 == 0 and yrno % 4000 != 0)))),
+
+                     Milankovic = Quantity(269 * 47 * 13, day / 450,
+                                           """The Milankovic year.
+
+Some countries that switched away from the Julian calendar later have opted to
+use the Milankovic calendar, rather than the Gregorian one.  This has a similar
+exception from leap years at the centuries but, instead of keeping every fourth
+century as a leap year, it keeps two out of nine centuries.  By cunningly
+picking the century numbers, mod nine, for the exception to be 2 and 6, so that
+2000 and 2400 are leap years, it ensures it's in sync with the Gregorian
+calendar until 2800, when they'll part company by a day, for a century.
+
+This makes its average year 365 +218 / 900 days long; this comes to (365 * 900
++218 = 328718) * 96 seconds = 269 * 47 * 13 * 3 * 64 seconds.  This is just two
+seconds longer than the tropical year, so drifts thirteen times as slowly as
+the Gregorian calendar, or at a bit better than half the rate of drift of
+Heschel.
+""",
+                                           leap=lambda yrno: (
+            yrno % 4 == 0 and (yrno % 100 != 0 or (yrno // 100) % 9 in (2, 6)))),
+
+                     Jalali = Quantity(21914 +1 / 1.88, day / 60,
+                                       """The Jalali year.
+
+Technically the Solar Hijri calendar, based on the one a Seljuk Sultan, Jalal
+al-Din Malik Shah - after whom it is named - commissioned the research for,
+which took into account the latest results from India.  The team of researchers
+included Omar Khayyam, who is among those credited with proposing the cycle now
+used in the simplified form of the calendar, described here.  I'm here using
+Ahmad Birashk's calculated rate of leap years.
+
+This has a cycle of 60 * 47 = 2820 years in which 683 (which is prime) are
+leap; the resulting average year is within a twentieth of a second of the
+tropical year, so the Earth's spin (hence the length of the day) will change
+materially in the time before its drift even adds up to one day.
+"""),
 
                      tropical = Quantity(1, 365 * day +
                                          5 * hour + 48 * minute + 46 * second,
@@ -304,8 +340,8 @@ minds about that for a millennium or two, though ;-)
 This is the time between successive vernal equinoxes.  It differs from the
 sidereal year because of the precession of the equinoxes: the equinoctial
 points move 50.27 seconds of arc per year westwards round the plane of the
-ecliptic.
-"""), # so a period of c. 25.78 millennia
+ecliptic (implying a period of c. 25.78 millennia).
+"""),
 
                      sidereal = Quantity(1, 365 * day +
                                          6 * hour + 9 * minute + 9.5 * second,
