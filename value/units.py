@@ -531,8 +531,15 @@ when expressed using the day as unit of time and the au as unit of length.
 
 See also: study.space.parsec.\n""")
 
-Angstrom = .1 * nano * metre    # Ångstrøm or Ångström, aka Å
-# (but there's a separate Unicode code-point for the unit ...).
+Angstrom = Quantity(nano / 10, metre,
+                    name = u"ångström", symbol = u"Å",
+                    doc = """Ångström: an atomic-scale unit of length.
+
+Named after Anders Jonas Ångström (1814 to 1874), a Swedish astrnomer,
+physicist and spectroscopy researcher.  The Unicode consortium gave the unit a
+symbol of its own, U+212B, but its use is now deprecated in favour of the
+regular scandinavian capital letter.
+""")
 micron, fermi = micro * metre, femto * metre
 litre = milli * stere
 hectare = hecto * are
