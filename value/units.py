@@ -31,20 +31,21 @@ magnitude = Quantity(log(.1) * .4, {},
 
 The observed brightness of astronomical objects is described on a logarithmic
 scale, effectively taking logarithms to base .1**.4 ~= 0.398; if one object's
-brightness is one hundred times that of another, then the former's magnitude
-is five lower than that of the latter.  This is a tidied-up form of the
-ancient Hellenistic astronomers' scheme (popularized by Ptolemy, probably
-originated by Hipparchus) for classifying visible stars into six magnitudes;
-the brightest stars were first magnitude and those at the limit of human
-vision were sixth magnitude. In the tidied-up scheme, Sirius has magnitude
--1.46; the Sun and Moon are even more negative.
+brightness is one hundred times that of another, then the former's magnitude is
+five lower than that of the latter.  This is a tidied-up form of the ancient
+Hellenistic astronomers' scheme (popularized by Ptolemy, probably originated by
+Hipparchus) for classifying visible stars into six magnitudes; the brightest
+stars were first magnitude and those at the limit of human vision were sixth
+magnitude. In the tidied-up scheme, Sirius has magnitude -1.46; the Sun and
+Moon are even more negative.
 
 Note that astronomical objects are also assigned 'absolute' magnitudes, which
 relates to its luminosity (of which the lumen is unit).  For solar system
 objects, this is defined as the apparent magnitude the object would have if it
 were 1 AU from each of Earth and Sun (i.e. at one of Earth's stable
 Lagrangians); for a star or galaxy, however, the absolute magnitude is defined
-to be the apparent magnitude it would have at a distance of 10 parsecs.\n""")
+to be the apparent magnitude it would have at a distance of 10 parsecs.
+""")
 
 del log
 
