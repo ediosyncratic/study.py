@@ -90,14 +90,18 @@ their location and the spin axis of the Earth.  This plane cuts the
 observed sky in half along a line connection points on the horizon due
 north and south of the observer, passing directly over-head in
 between; this line appears as half of a great circle on the observed
-'celestial sphere'.  For each position on Earth's surface, there is a
-portion of this line, subtending just over an eighth of a turn (but
-less than a radian), that the Sun (if not hidden by cloud) appears to
-cross each day, passing from East to West.  (At some lattitudes, near
-the poles, for part of each year, the Sun may also cross another
-portion of the line from West to East; such crossings are however, to
-be ignored in the present discussion.)  The period of time that
-elapses between such crossings is the local solar day.
+'celestial sphere'.  The Sun (if not hidden by cloud) appears to cross
+this line each day, passing from East to West; the time at which it
+does so is called 'noon'.  For each position on Earth's surface, there
+is a portion of this line, subtending just over an eighth of a turn
+(but less than a radian), within which those crossings all happen.
+(At some lattitudes, near the poles, for part of each year, the Sun
+may also cross another portion of the line from West to East; such
+crossings are however, to be ignored in the present discussion.  The
+same actually happens during the rest of the year, and everywhere else
+in the world, but with the Sun hidden by the bulk of the Earth.)  The
+period of time that elapses between such crossings is the local solar
+day.
 
 Note that I'm using 'solar day' as the day+night duration, as distinct
 from the length of the period of light, the (vernacular) day; in
@@ -105,10 +109,10 @@ Norwegian these are helpfully distinguished as 'dogn' (my solar day)
 and 'dag' (the vernacular day).
 
 In the course of a solar day, the Earth moves along its orbit around
-the Sun, causing the direction from Earth to Sun to change be close to
+the Sun, causing the direction from Earth to Sun to change by close to
 a degree.  Thus the Earth spins (relative to the fixed stars) by
 slightly more than a whole turn in a solar day.  As the Earth's orbit
-around the sun is an ellips (not a circle), the daily change in the
+around the sun is an ellipse (not a circle), the daily change in the
 Earth-Sun direction is greater at some times of year (namely, when the
 Earth is closer to the Sun in its elliptical orbit) than at others, so
 the angle through which the Earth spins in a solar day varies over the
@@ -144,7 +148,7 @@ the gradual geological effects reduce that by 0.6 ms per century (to
 microsecond skip, counteracting eight weeks of the steady variation).
 
 The yearly cycle of variation can be averaged out to get the mean
-solar day.  By the time thas was measured to a tolerable degree of
+solar day.  By the time that was measured to a tolerable degree of
 precision, those who did so were used to dividing the solar day into
 24 equal parts, called hours, each of which was divided into 60
 minutes, each of which was in turn divided into 60 seconds; our modern
@@ -153,7 +157,7 @@ this; however, it is based on the mean solar day as observed between
 about 1750 and 1892; solar days are now longer than this (by about 1.3
 ms at the end of the 20th century), due to tidal and geological
 effects.
-""")
+""") # Rate of lengthening is added below.
 week = 7 * day
 fortnight = 2 * week
 
