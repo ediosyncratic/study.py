@@ -360,6 +360,20 @@ This is the interval between successive perihelions of Earth's orbit.  Since
 the major axis of the orbit isn't exactly fixed, this isn't quite the same as
 the sidereal year ...
 """))
+day.also(solar = day,
+         sidereal = Quantity(1/(1 +day / year.sidereal), day,
+                             """The sidereal day.
+
+This is the period of Earth's spin, about its polar axis, relative to the fixed
+stars.  Since the Earth spins the same way it orbits the Sun, an observer on
+Earth sees the distant stars move across the sky one time more, per year, than
+the sun does; so if there are n days in a sidereal year, there are n+1 sidereal
+days in the sidereal year.  Thus the number of sidereal days in a sidereal year
+is one more than the number of solar days in the sidereal year.  This makes the
+sidereal day four minutes less four seconds short of a full day.
+""",
+                             fullname="Sidereal Day"))
+day.sidereal.observe(23 * hour +56 * minute +4.0905 * second)
 century = hecto * year
 millennium = kilo * year
 month = year / 12 # on average, at least; c.f. planets.Month, the lunar month
