@@ -391,6 +391,8 @@ century.  See day's doc and the tail of year's for details.
 # Angles:
 from math import pi
 turn = cycle = revolution = 2 * pi * radian
+# One could define a two-dimensional analogue,
+# shell = 4 * pi * steradian = 2 * turn * radian
 arc = Object(degree = turn / 360,
              __doc__="""The arc-units of angle.
 
