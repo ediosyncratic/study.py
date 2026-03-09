@@ -444,10 +444,11 @@ hand sweeps across in four hours or a twelve-hour clock's hour hand sweeps
 across in two hours.  If we added, to our clock, a hand which swept one degree
 per hour of time, it would complete a whole turn in 360 hours, which is 360 /
 24 = 15 days; just one day more than a fortnight and almost half an average
-month.  One year would then be just slightly over twenty-four and a third
-turns of this hand of our clock.  If, instead, we introduced the unit of time
-that's sixty hours, this anti-minute (huge ?) is two and a half days; six of
-them make up the fore-going 15-day unit.\n""",
+month.  One year would then be just slightly over twenty-four and a third turns
+of this hand of our clock.  If, instead, we introduced the unit of time that's
+sixty hours, this anti-minute (huge ?) is two and a half days; six of them make
+up the fore-going 15-day unit.
+""",
          point = turn / 32) # there are 32 points on a ship's compass rose
 
 minute.arc = arc.minute = arc.degree / 60
@@ -466,7 +467,7 @@ au = Quantity.unit(
     1495978707, hecto * metre,
     'ua', # unite astronomique ?
     'Astronomical Unit',
-    """The typical distance between Earth and Sun.
+    """The nominal distance between Earth and Sun.
 
 This is the standard unit of length used, by astronomers, for measuring other
 distances within the solar system.  Determining the ratio between Earth's
@@ -529,7 +530,8 @@ as:
 i.e. it's definition specified the square root of the numeric value of Sun.GM
 when expressed using the day as unit of time and the au as unit of length.
 
-See also: study.space.parsec.\n""")
+See also: study.space.parsec.
+""")
 
 Angstrom = Quantity(nano / 10, metre,
                     name = u"ångström", symbol = u"Å",
@@ -546,13 +548,13 @@ hectare = hecto * are
 barn = Quantity(100, (femto * metre) ** 2,
                 """The barn: a unit of area.
 
-The barn is approximately the cross-sectional area of a Uranium atom.
-This is considered a large target in nuclear physics, where it is used
-for scattering-processes as a measure of cross-section, which
-corresponds roughly with probability of collision.
+The barn is approximately the cross-sectional area of a Uranium nucleus.  This
+is considered a large target in nuclear physics, where it is used for
+scattering-processes as a measure of cross-section, which corresponds roughly
+with probability of collision.
 
-The micro-barn is sometimes called an outhouse; the yoctobarn is
-likewise called a shed.
+The micro-barn is sometimes called an outhouse; the yoctobarn is likewise
+called a shed.
 """)
 shake = 10 * nano * second # so the light-shake is c. 10'
 bar = .1 * mega * Pascal
@@ -755,7 +757,8 @@ atm = Atmosphere = Quantity.unit(101325, Pascal, 'atm', 'Atmoshpere',
 
 This is a representative pressure, nominally the typical atmospheric pressure
 at Earth's surface, used as reference for standard measurements and as unit of
-pressure in many contexts.\n""")
+pressure in many contexts.
+""")
 
 # Standard temperature and pressure:
 mol.STP = Quantity(Centigrade(0) / atm, {},
@@ -836,4 +839,5 @@ limit = Object(__doc__ = "Various limiting values, usually for humans",
 This is the sound intensity conventionally used as base-value when describing
 sound intensities in decibels: divide a sound intensity by this and take its
 log to base ten and multiply by ten to get the dB (SIL) value for it.  A sound
-intensity of one Watt per square metre is thus 12 Bel or 120 dB.\n"""))
+intensity of one Watt per square metre is thus 12 Bel or 120 dB.
+"""))
