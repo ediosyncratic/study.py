@@ -12,12 +12,19 @@ from math import log
 bel = Quantity(log(10), {},
                """Bel
 
-The Bel is a logarithmic unit, originally the reduction in audio level over
-one mile of standard telephone cable but now formalized as a scaling by a
-factor of ten.  This is quite a large ratio, so the deci Bel, dB, is more
-commonly used.  Since the base-ten log of two is minutely over 0.3, a factor
-of two is approximately three decibel.  Two Bel equal five astronomical
-magnitudes.\n""")
+The Bel is a logarithmic unit, originally the reduction in audio level over one
+mile of standard telephone cable but now formalized as a scaling by a factor of
+ten.  This is quite a large ratio, so the deci Bel, dB, is more commonly used.
+Two Bel equal minus five astronomical magnitudes.  Since the base-ten logarithm
+of two is minutely over 0.3, a factor of two is approximately three decibel.
+
+Although the bel is normally used for ratios of energies or powers, it can
+equally be used, for example, to describe other ratios; for example, in music,
+the octave is a factor of two, roughly 3 decibel as above, making the semitone,
+or twelfth of an octave, a quarter decibel; musicians also have a unit called
+'cent' which comes out as a quarter millibel; one hundred of them make a
+semitone, so I assume it's a centi-semitone.
+""")
 
 magnitude = Quantity(log(.1) * .4, {},
                      """Astromonical apparent magnitude.
